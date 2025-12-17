@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet-Inicio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+</head>
+<body>
+        <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <a href="{{ url_for('match') }}">Match</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('veterinaria') }}">Veterinaria</a>
+            <a href="{{ url_for('actividades') }}">Actividades</a>
+           <a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a>
+        </nav>
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <div class="user-profile">
+             <span class="user-name-login"></span>
+            <span class="user-name">{{ nombre }}</span>
+            
+
+            <!-- MENÚ DE CUENTA -->
+            <div class="profile-menu">
+                <a href="{{ url_for('perfil') }}">Mi Perfil</a>
+                <a href="{{ url_for('veterinaria') }}">Mis citas Medicas</a>
+                <a href="{{ url_for('actividades') }}">Mis actividades</a>
+                <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+    <header class="page-header">
+      <h1>Mi Perfil</h1>
+    </header>
+
+    <!-- Información personal -->
+    <section class="card personal-card">
+      <div class="card-header">
+        <h2>Información Personal</h2>
+        <button id="edit-personal" class="icon-btn" title="Editar información">
+          <i class='bx bx-pencil'></i>
+        </button>
+      </div>
+
+      <form method="POST" class="personal-form" autocomplete="off">
+        <div class="row">
+          <label>
+            <span>Nombre Completo</span>
+            <input type="text" name="nombre_completo" value="{{ usuario[0] }}"  />
+          </label>
+          <label>
+            <span>Correo Electrónico</span>
+            <input type="email" name="correo" value="{{ usuario[1] }}"  />
+          </label>
+        </div>
+        <div class="row">
+          <label >
+            <span>Dirección</span>
+            <input type="text" name="direccion" value="{{ usuario[2] }}" />
+          </label>
+        </div>
+        <button type="submit" class="btn-guardar-perfil">Guardar</button>
+      </form>
+    </section>
+
+    <!-- Mis mascotas -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Mis Mascotas</h3>
+        <button id="add-pet" class="btn btn-outline">+ Añadir Mascota</button>
+      </div>
+
+      <div id="pets-list" class="pets-grid">
+        <!-- Tarjetas generadas por JS -->
+      </div>
+    </section>
+
+
+
+    <footer class="page-footer">
+      <a href="{{ url_for('home') }}" id="save-changes" class="btn btn-primary">Guardar Cambios</a>
+    </footer>
+  </main>
+
+  <!-- Modal / Formulario para registrar mascota -->
+  <div id="pet-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="close-modal" class="modal-close" title="Cerrar"><i class='bx bx-x'></i></button>
+      <h2>Inscribe a tu Mascota</h2>
+
+      <form   id="pet-form"class="pet-form"autocomplete="off" enctype="multipart/form-data">
+        <fieldset>
+          <legend>Información Básica</legend>
+          <div class="row">
+            <label>
+              <span>Nombre de la mascota</span>
+              <input type="text" name="name" id="pet-name" placeholder="Ej: Firulais" required />
+            </label>
+            <label>
+              <span>Raza</span>
+              <input type="text" name="breed" id="pet-breed" placeholder="Ej: Golden Retriever" />
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              <span>Fecha de nacimiento</span>
+              <input name="dob" id="pet-dob" type="date"/>
+            </label>
+            <div class="sex-field">
+              <span>Sexo</span>
+              <label><input type="radio" name="sex" value="Macho" checked /> Macho</label>
+              <label><input type="radio" name="sex" value="Hembra" /> Hembra</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Galería de Fotos</legend>
+          <div class="upload-area" id="upload-area">
+            <input type="file"id="pet-photos"name="img_mascota"accept="image/*" />
+            <p>Haz clic para subir o arrastra y suelta (PNG/JPG, max 5MB)</p>
+          </div>
+          <div id="preview" class="preview"></div>
+        </fieldset>
+
+        <div class="info-note">
+          <strong>Un Paso Esencial para la Confianza</strong>
+          <p>Al registrar tu mascota se programará una verificación para asegurar que la información y vacunas sean reales.</p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-pet" class="btn btn-outline">Cancelar</button>
+          <button type="submit" id="save-pet" class="btn btn-success">Registrar Mascota y Programar Verificación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +54 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+          let mascotaEditandoId = null;
+          const uploadArea = document.getElementById("upload-area");
+          const fileInput = document.getElementById("pet-photos");
+
+          uploadArea.addEventListener("click", () => {
+            fileInput.click();
+          });
+
+          fileInput.addEventListener("change", () => {
+            const preview = document.getElementById("preview");
+            preview.innerHTML = "";
+
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(file);
+            preview.appendChild(img);
+          })
+
+          
+          /* Abrir / cerrar modal */
+          const modal = document.getElementById("pet-modal");
+          document.getElementById("add-pet").onclick = () => {
+            mascotaEditandoId = null;
+            document.getElementById("pet-form").reset();
+            document.getElementById("preview").innerHTML = "";
+            document.getElementById('save-pet').textContent = 'Registrar Mascota y Programar Verificación';
+            modal.style.display = "flex";
+          };
+
+          document.getElementById("close-modal").onclick = () => modal.style.display = "none";
+          document.getElementById("cancel-pet").onclick = () => modal.style.display = "none";
+
+          /* Enviar formulario */
+          document.getElementById("pet-form").addEventListener("submit", e => {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+
+          let url = "/mascotas";    // Crear mascota (POST)
+          let method = "POST";
+
+          if (mascotaEditandoId) {
+            url = `/mascotas/editar/${mascotaEditandoId}`;  // Editar mascota
+            method = "POST";  // o PUT, según definas en Flask
+            formData.append("id_mascota", mascotaEditandoId); // para identificar
+          }
+
+          fetch(url, {
+            method: method,
+            body: formData
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              mascotaEditandoId = null;
+              modal.style.display = "none";
+              e.target.reset();
+              cargarMascotas();
+              document.getElementById('save-pet').textContent = 'Registrar Mascota y Programar Verificación';
+              document.getElementById("preview").innerHTML = "";
+            } else {
+              alert("Error al guardar la mascota");
+            }
+          });
+        });
+
+          /* Cargar mascotas */
+        function cargarMascotas() {
+            fetch("/api/mis-mascotas")
+              .then(res => res.json())
+              .then(mascotas => {
+                const contenedor = document.getElementById("pets-list");
+                contenedor.innerHTML = "";
+
+                mascotas.forEach(m => {
+                  contenedor.innerHTML += `
+                      <div class="pet-card">
+                        <div class="pet-thumb">
+                          <img src="/static/${m.img_mascota}" alt="Mascota">
+                        </div>
+
+                        <div class="pet-info">
+                          <h4>${m.nombre_mascota}</h4>
+                          <p>${m.raza || ""} • ${m.edad} años</p>
+                        </div>
+
+                        <div class="pet-actions">
+                          <span class="badge ${m.estado_aprobacion ? "verified" : "pending"}">
+                            ${m.estado_aprobacion ? "Verificado para Match" : "Verificación pendiente"}
+                          </span>
+                          <button class="btn btn-edit" onclick="abrirModalEditar(${m.id_mascota})">Editar</button>
+                          <button class="btn btn-delete" onclick="borrarMascota(${m.id_mascota})">Borrar</button>
+                        </div>
+                      </div>
+                    `;
+                });
+          })};
+
+          function abrirModalEditar(id_mascota) {
+              fetch(`/api/mascotas/${id_mascota}`)
+              .then(res => res.json())
+              .then(mascota => {
+ 
+                mascotaEditandoId = mascota.id_mascota;
+
+                // Rellenar campos
+                document.getElementById('pet-name').value = mascota.nombre_mascota || "";
+                document.getElementById('pet-breed').value = mascota.raza || "";
+                document.getElementById('pet-dob').value = mascota.fecha_nacimiento || "";
+
+                if (mascota.sexo === 'Hembra') {
+                  document.querySelector('input[name="sex"][value="Hembra"]').checked = true;
+                } else {
+                  document.querySelector('input[name="sex"][value="Macho"]').checked = true;
+                }
+
+                // Texto botón
+                document.getElementById('save-pet').textContent = 'Actualizar Mascota';
+
+                // Preview imagen
+                const preview = document.getElementById("preview");
+                preview.innerHTML = "";
+
+                if (mascota.img_mascota) {
+                  const img = document.createElement("img");
+                  img.src = `/static/${mascota.img_mascota}`;
+                  preview.appendChild(img);
+                }
+
+                // Reset file input
+                document.getElementById("pet-photos").value = "";
+
+                // Abrir modal
+                modal.style.display = "flex";
+              });
+          }
+
+          function borrarMascota(id_mascota) {
+            if (confirm("¿Seguro que quieres borrar esta mascota?")){
+                fetch(`/mascotas/borrar/${id_mascota}`, {
+                method: "POST"
+                })
+                .then(res => res.json())
+                .then(data => {
+                  if (data.success) {
+                    cargarMascotas(); // refresca el listado
+                  } else {
+                    alert("No se pudo borrar la mascota");
+                  }
+                });
+            }
+
+            return;
+            }
+            
+            
+
+
+
+          /* Cargar al iniciar */
+          cargarMascotas();
+    </script>
+
+
+</body>
+</html>

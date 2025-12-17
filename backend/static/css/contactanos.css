@@ -1,0 +1,55 @@
+/* Estilos principales de VecMatcPet — Contacto */
+
+/* Fuente base y colores generales */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(120deg, #FFDEE9, #B5FFFC);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Contenedor principal */
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+  width: 90%;
+}
+
+/* Título principal */
+h1 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Descripción */
+p {
+  color: #444;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+/* Botón de WhatsApp */
+.whatsapp-btn {
+  display: inline-block;
+  background-color: #2e9f5b;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+  background-color: #2e922e;
+  transform: scale(1.05);
+}
+
+

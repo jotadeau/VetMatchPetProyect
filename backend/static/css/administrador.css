@@ -1,0 +1,204 @@
+body {
+font-family: Arial, sans-serif;
+background: #e9f9ef;
+padding: 30px;
+}
+
+
+h1 {
+color: #1b5e20;
+}
+
+
+.acciones {
+margin: 15px 0;
+}
+
+
+.btn {
+padding: 8px 14px;
+border-radius: 20px;
+border: none;
+cursor: pointer;
+font-weight: bold;
+}
+
+
+.agregar { background: #2ecc71; color: white; }
+.editar { background: #f1c40f; }
+.eliminar { background: #e74c3c; color: white; }
+
+
+.btn:hover { opacity: 0.85; }
+
+
+table {
+width: 100%;
+background: white;
+border-collapse: collapse;
+margin-bottom: 40px;
+border-radius: 10px;
+overflow: hidden;
+}
+
+
+th, td {
+padding: 12px;
+text-align: center;
+}
+
+
+th {
+background: #c8f7dc;
+}
+
+
+tr:nth-child(even) {
+background: #f5fff9;
+}
+
+
+.img-tabla {
+width: 60px;
+height: 60px;
+object-fit: cover;
+border-radius: 8px;
+}
+
+/* ===== FONDO OSCURO ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* ===== CONTENEDOR MODAL ===== */
+.modal {
+    background: #ffffff;
+    width: 380px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    animation: modalEntrada 0.35s ease;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes modalEntrada {
+    from {
+        transform: scale(0.85) translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== TÍTULO ===== */
+.modal h2 {
+    text-align: center;
+    color: #2f8f46;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ===== INPUTS ===== */
+.modal input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #dcdcdc;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.modal input:focus {
+    border-color: #2f8f46;
+    box-shadow: 0 0 0 2px rgba(47, 143, 70, 0.15);
+}
+
+/* ===== BOTONES ===== */
+.modal button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* GUARDAR */
+.modal button:first-of-type {
+    background: #2f8f46;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.modal button:first-of-type:hover {
+    background: #256f37;
+    transform: scale(1.03);
+}
+
+/* CANCELAR */
+.modal button:last-of-type {
+    background: #f2f2f2;
+    color: #444;
+}
+
+.modal button:last-of-type:hover {
+    background: #e0e0e0;
+}
+
+/* ===== OCULTO ===== */
+.oculto {
+    display: none;
+}
+.img-tabla {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+tr.seleccionado {
+    background: #e6f0ff;
+}
+td:hover{
+    cursor: pointer;
+
+}
+
+.btn-logout {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn-logout:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}
+
+.btn-logout:active {
+    transform: scale(0.96);
+}
+.btn-logout {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+}

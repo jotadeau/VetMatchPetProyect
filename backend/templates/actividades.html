@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet-Inicio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+</head>
+<body>
+        <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <a href="{{ url_for('match') }}">Match</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('veterinaria') }}">Veterinaria</a>
+            <a href="{{ url_for('actividades') }}">Actividades</a>
+           <a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a>
+        </nav>
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <div class="user-profile">
+             <span class="user-name-login"></span>
+            <span class="user-name">{{ nombre }}</span>
+
+            <!-- MENÚ DE CUENTA -->
+            <div class="profile-menu">
+                <a href="{{ url_for('perfil') }}">Mi Perfil</a>
+                <a href="{{ url_for('veterinaria') }}">Mis citas Medicas</a>
+                <a href="{{ url_for('actividades') }}">Mis actividades</a>
+                <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!--ACTIVIDADES-->
+    <section class="actividades-section">
+        <!-- Mis actividades -->
+        <h1 class="titulo-mis">Mis Actividades</h1>
+        <ul id="misActividades" class="mis-actividades"></ul>
+
+        <h2>Explora Actividades y Eventos para tu Mascota</h2>
+        <p class="subtitulo">Encuentra eventos divertidos y atractivos para tus amigos peludos. Filtra por tipo de actividad, fecha o lugar para encontrar la combinación perfecta.</p>
+
+    
+
+        <section class="actividades-container">
+            <div id="listaActividades" class="lista-actividades"></div>
+        </section>
+
+
+
+
+    </section>
+
+    <div id="modalInscripcion" class="modal-actividad oculto">
+        <div class="modal-contenido">
+            <h2>Inscribir Mascotas</h2>
+
+            <p id="cuposInfo"></p>
+
+            <form id="formInscripcion">
+                <div id="listaMascotas"></div>
+
+                <div class="acciones-modal">
+                    <button type="submit">Confirmar inscripción</button>
+                    <button type="button" onclick="cerrarModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +54 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+            
+            
+            
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        let actividadActual = null;
+        let maxCupos = 0;
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarActividadesDisponibles();
+            cargarMisActividades();
+
+            document.getElementById("formInscripcion")
+                .addEventListener("submit", e => {
+                    e.preventDefault();
+
+                    const mascotas = [...document.querySelectorAll("#listaMascotas input:checked")]
+                        .map(i => i.value);
+
+                    if (mascotas.length === 0) {
+                        alert("Selecciona al menos una mascota");
+                        return;
+                    }
+
+                    fetch("/api/inscribirse", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({
+                            actividad: actividadActual,
+                            mascotas: mascotas
+                        })
+                    })
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error("Error al inscribirse");
+                        }
+                        return res.json();
+                    })
+                    .then(() => {
+                        cerrarModal();
+
+                        cargarMisActividades();
+                        cargarActividadesDisponibles();
+                    })
+                    .catch(err => {
+                        alert("No se pudo completar la inscripción");
+                        console.error(err);
+                    });
+
+                });
+        });
+
+
+
+
+        function cargarActividadesDisponibles() {
+            fetch("/api/actividades")
+                .then(r => r.json())
+                .then(data => {
+                    const cont = document.getElementById("listaActividades");
+                    cont.innerHTML = "";
+
+                    if (data.length === 0) {
+                        cont.innerHTML = "<p>No hay actividades disponibles</p>";
+                        return;
+                    }
+
+                    data.forEach(a => {
+                        const disponibles = a.maximo - a.inscritos;
+
+                        cont.innerHTML += `
+                        <div class="card-actividad">
+                            ${a.img ? `<img src="/static/${a.img}">` : ""}
+                            <div class="info">
+                                <h3>${a.nombre}</h3>
+                                <p><b>Tipo:</b> ${a.tipo}</p>
+                                <p><b>Fecha:</b> ${a.fecha} ${a.hora}</p>
+                                <p><b>Lugar:</b> ${a.lugar}</p>
+                                <p><b>Cupos:</b> ${disponibles}</p>
+                            </div>
+                            <button onclick="abrirModalInscripcion(${a.id}, ${a.maximo})">
+                                Inscribirse
+                            </button>
+                        </div>`;
+                    });
+                });
+        }
+
+
+        function abrirModalInscripcion(idActividad, maximo) {
+            actividadActual = idActividad;
+            maxCupos = maximo;
+
+            document.getElementById("modalInscripcion").classList.remove("oculto");
+
+            cargarMascotasUsuario();
+            cargarCuposDisponibles(actividadActual,maxCupos );
+        }
+
+        function cargarMascotasUsuario() {
+            fetch("/api/mis-mascotas")
+            .then(r => r.json())
+            .then(mascotas => {
+                const cont = document.getElementById("listaMascotas");
+                cont.innerHTML = "";
+
+                mascotas.forEach(m => {
+                cont.innerHTML += `
+                    <label>
+                    <input type="checkbox" value="${m.id_mascota}">
+                    ${m.nombre_mascota}
+                    </label><br>
+                `;
+                });
+            });
+        }
+
+        function cargarCuposDisponibles(actividadActual, maxCupos) {
+            fetch(`/api/actividades/${actividadActual}/cupos`)
+            .then(r => r.json())
+            .then(data => {
+                const disponibles = maxCupos - data.inscritos;
+                document.getElementById("cuposInfo")
+                    .innerText = `Cupos disponibles: ${disponibles}`;
+
+                document
+                .querySelectorAll("#listaMascotas input")
+                .forEach(chk => {
+                    chk.onchange = () => {
+                    const seleccionadas =
+                        document.querySelectorAll("#listaMascotas input:checked").length;
+                    if (seleccionadas > disponibles) {
+                        chk.checked = false;
+                        alert("No hay más cupos disponibles");
+                    }
+                    };
+                });
+            });
+        }
+        function cargarMisActividades() {
+            fetch("/api/mis-actividades")
+                .then(r => r.json())
+                .then(data => {
+                    const ul = document.getElementById("misActividades");
+                    ul.innerHTML = "";
+
+                    if (data.length === 0) {
+                        ul.innerHTML = "<li>No tienes actividades inscritas</li>";
+                        return;
+                    }
+
+                    data.forEach(act => {
+                        ul.innerHTML += `
+                            <li class="actividad-inscrita">
+                                <span class="icono">📌</span>
+                                <div class="info">
+                                    <b>${act.actividad}</b> — ${act.fecha} ${act.hora}<br>
+                                    <small>${act.lugar}</small><br>
+                                    <small>Mascota: <b>${act.mascota}</b></small>
+                                </div>
+
+                                <button class="btn-cancelar"
+                                    onclick="cancelarInscripcion(${act.id_actividad}, ${act.id_mascota})">
+                                    Cancelar
+                                </button>
+                            </li>
+                        `;
+                    });
+                });
+        }
+
+        function cancelarInscripcion(idActividad, idMascota) {
+            if (!confirm("¿Cancelar inscripción de esta mascota?")) return;
+
+            fetch("/api/cancelar-inscripcion", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    actividad: idActividad,
+                    mascota: idMascota
+                })
+            })
+            .then(() => {
+                cargarMisActividades();
+                cargarActividadesDisponibles();
+            });
+        }
+
+
+        function cerrarModal() {
+            document.getElementById("modalInscripcion").classList.add("oculto");
+        }
+
+        window.abrirModalInscripcion = abrirModalInscripcion;
+        window.cerrarModal = cerrarModal;
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet-Inicio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+</head>
+<body>
+       <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <a href="{{ url_for('match') }}">Match</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('veterinaria') }}">Veterinaria</a>
+            <a href="{{ url_for('actividades') }}">Actividades</a>
+           <a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a>
+        </nav>
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <div class="user-profile">
+             <span class="user-name-login"></span>
+            <span class="user-name">{{ nombre }}</span>
+            
+
+            <!-- MENÚ DE CUENTA -->
+            <div class="profile-menu">
+                <a href="{{ url_for('perfil') }}">Mi Perfil</a>
+                <a href="{{ url_for('veterinaria') }}">Mis citas Medicas</a>
+                <a href="{{ url_for('actividades') }}">Mis actividades</a>
+                <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+
+     <!--SOBRE NOSOTROS-->
+
+    <section id="sobre-nosotros" class="sobre-nosotros">
+        <div class="sn-container">
+            <div class="sn-text">
+                <p class="sn-subtitle">SOBRE NOSOTROS</p>
+                <h2>Conectando Corazones,<br>Cuidando Vidas</h2>
+
+                <p class="sn-parrafos"><strong>Nuestra Misión:</strong> Facilitar el match reproductivo responsable y ofrecer servicios veterinarios de excelencia, todo en una plataforma segura y confiable.</p>
+
+                <p class="sn-parrafos"><strong>Nuestra Historia:</strong> Nacimos de una idea simple: usar la tecnología para mejorar la vida de las mascotas. VetMatchPet es la unión de pasión por los animales y experiencia veterinaria para crear una comunidad comprometida con el bienestar animal.</p>
+
+                <p class="sn-parrafos"><strong>Nuestro Compromiso:</strong> La salud y felicidad de tu mascota son nuestra prioridad. Garantizamos perfiles verificados, asesoramiento profesional y total transparencia.</p>
+            </div>
+
+            <div class="sn-cards">
+                <div class="sn-card">
+                    <i class='bx bxs-heart'></i>
+                    <h3>Match Responsable</h3>
+                    <p>Conexiones seguras y éticas.</p>
+                </div>
+
+                <div class="sn-card">
+                    <i class='bx bxs-shield-plus'></i>
+                    <h3>Cuidado Experto</h3>
+                    <p>Veterinarios certificados a tu alcance.</p>
+                </div>
+
+                <div class="sn-card large">
+                    <i class='bx bxs-shield-alt-2'></i>
+                    <h3>Confianza y Seguridad</h3>
+                    <p>Plataforma verificada para tu tranquilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipo" class="equipo">
+        <h2>Conoce a Nuestro Equipo</h2>
+        <p class="equipo-desc">Apasionados por los animales y dedicados a tu tranquilidad.</p>
+
+        <div class="equipo-grid">
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/mujer1.jpg') }}" alt="">
+                <h4>Maria Giraldo</h4>
+                <p>CEO y Fundadora</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/mujer2.jpg') }}" alt="">
+                <h4>Adriana Lucia</h4>
+                <p>Directora Veterinaria</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre1.jpg') }}"alt="">
+                <h4>Jorge Orozco</h4>
+                <p>Jefe de Producto</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre2.jpg') }}" alt="">
+                <h4>Luis Carlos Jorge</h4>
+                <p>Líder de Tecnología</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre3.jpg') }}" alt="">
+                <h4>Andres Giraldo</h4>
+                <p>Esp. en Comportamiento</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre4.jpg') }}" alt="">
+                <h4>David Gaviria</h4>
+                <p>Marketing Digital</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre5.jpg') }}" alt="">
+                <h4>Juan Coronado</h4>
+                <p>Atención al Cliente</p>
+            </div>
+
+        </div>
+    </section>
+        <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +54 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            
+        
+            
+
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

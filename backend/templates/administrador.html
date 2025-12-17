@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Actividades y Veterinarios</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/administrador.css') }}">
+    </head>
+    <body>
+        <button class="btn-logout" onclick="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+        <h1>Actividades Disponibles</h1>
+
+
+        <div class="acciones">
+            <button class="btn agregar" onclick="abrirAgregarActividad()">+ Agregar Actividad</button>
+            <button class="btn editar" onclick="editarActividad()">Editar</button>
+            <button class="btn eliminar" onclick="eliminarActividad()">Eliminar</button>
+        </div>
+
+
+        <table>
+            <thead>
+                <tr >
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Lugar</th>
+                <th>Máx. Mascotas</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-actividades">
+            <!-- JS -->
+            </tbody>
+        </table>
+
+        <!-- ===== MODAL ACTIVIDAD ===== -->
+        <div id="modal-actividad-overlay" class="modal-overlay oculto">
+            <div class="modal">
+                <h2>Nueva Actividad</h2>
+                <form id="formActividad" enctype="multipart/form-data">
+                    <input id="a-nombre" placeholder="Nombre actividad">
+                    <input id="a-tipo" placeholder="Tipo">
+                    <input id="a-fecha" type="date">
+                    <input id="a-hora" type="time">
+                    <input id="a-lugar" placeholder="Lugar">
+                    <input id="a-max" type="number" placeholder="Máx mascotas">
+                    <input type="file" id="img_actividad" accept="image/*">
+                </form>    
+                <button onclick="guardarActividad()">Guardar</button>
+                <button onclick="cerrarActividad()">Cancelar</button>
+            </div>
+        </div>
+
+        <hr>
+
+
+        <h1>Veterinarios</h1>
+
+
+        <div class="acciones">
+            <button class="btn agregar" onclick="abrirAgregarVeterinario()">+ Agregar Veterinario</button>
+            <button class="btn editar" onclick="editarVeterinario()">Editar</button>
+            <button class="btn eliminar" onclick="eliminarVeterinario()">Eliminar</button>
+        </div>
+
+
+
+        <table>
+            <thead>
+                <tr>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Horarios Disponibles</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-veterinarios">
+            <!-- JS -->
+            </tbody>
+        </table>
+    
+        <!-- ===== MODAL VETERINARIO ===== -->
+        <div id="modal-veterinario-overlay" class="modal-overlay oculto">
+            <div class="modal">
+                <h2>Nuevo Veterinario</h2>
+
+                <input id="v-nombre" placeholder="Nombre veterinario">
+                <input id="v-especialidad" placeholder="Especialidad">
+                <input id="v-horarios" placeholder="Horarios (09:00,10:00,11:00)">
+
+                <button onclick="guardarVeterinario()">Guardar</button>
+                <button onclick="cerrarVeterinario()">Cancelar</button>
+            </div>
+        </div>
+
+
+        <script>
+            let actividadSeleccionada = null;
+            let veterinarioSeleccionado = null;
+
+            
+            function cerrarSesion() {
+                if (!confirm("¿Seguro que deseas cerrar sesión?")) return;
+                window.location.href = "/logout";
+            }
+
+
+
+            /* ================= ACTIVIDADES ================= */
+
+            function abrirAgregarActividad() {
+                document.getElementById("modal-actividad-overlay")
+                    .classList.remove("oculto");
+            }
+
+            function cerrarActividad() {
+                const modal = document.getElementById("modal-actividad-overlay");
+                modal.classList.add("oculto");
+                delete modal.dataset.editando;
+            }
+
+
+            function seleccionarActividad(id) {
+                actividadSeleccionada = id;
+                document.querySelectorAll("#tabla-actividades tr")
+                .forEach(tr => tr.classList.remove("seleccionado"));
+                event.currentTarget.classList.add("seleccionado");
+
+            }
+
+            function editarActividad() {
+                if (!actividadSeleccionada) {
+                    alert("Selecciona una actividad primero");
+                    return;
+                }
+
+                fetch(`/api/admin/actividades/${actividadSeleccionada}`)
+                    .then(r => r.json())
+                    .then(a => {
+                        document.getElementById("a-nombre").value = a.nombre_actividad;
+                        document.getElementById("a-tipo").value = a.tipo_actividad;
+                        document.getElementById("a-fecha").value = a.fecha_actividad;
+                        document.getElementById("a-hora").value = a.hora_actividad;
+                        document.getElementById("a-lugar").value = a.lugar_actividad;
+                        document.getElementById("a-max").value = a.maximo_mascotas;
+
+                        document.getElementById("modal-actividad-overlay")
+                            .classList.remove("oculto");
+
+                        // bandera de edición
+                        document.getElementById("modal-actividad-overlay")
+                            .dataset.editando = actividadSeleccionada;
+                    });
+            }
+
+
+            function eliminarActividad() {
+                if (!actividadSeleccionada) {
+                    alert("Selecciona una actividad primero");
+                    return;
+                }
+
+                if (!confirm("¿Eliminar esta actividad?")) return;
+
+                fetch(`/api/admin/actividades/eliminar/${actividadSeleccionada}`, {
+                    method: "POST"
+                }).then(() => location.reload());
+            }
+            function guardarActividad() {
+                const modal = document.getElementById("modal-actividad-overlay");
+                const editando = modal.dataset.editando;
+
+                const formData = new FormData();
+                formData.append("nombre", document.getElementById("a-nombre").value);
+                formData.append("tipo", document.getElementById("a-tipo").value);
+                formData.append("fecha", document.getElementById("a-fecha").value);
+                formData.append("hora", document.getElementById("a-hora").value);
+                formData.append("lugar", document.getElementById("a-lugar").value);
+                formData.append("maximo", document.getElementById("a-max").value);
+
+                const imgInput = document.getElementById("img_actividad");
+                if (imgInput && imgInput.files.length > 0) {
+                    formData.append("img_actividad", imgInput.files[0]);
+                }
+
+                const url = editando
+                    ? `/api/admin/actividades/editar/${editando}`
+                    : "/api/admin/actividades";
+
+                fetch(url, {
+                    method: "POST",
+                    body: formData
+                })
+                .then(r => {
+                    if (!r.ok) throw new Error("Error al guardar");
+                    return r.json();
+                })
+                .then(() => {
+                    cerrarActividad();
+                    location.reload();
+                })
+                .catch(err => alert(err.message));
+            }
+
+
+
+
+            fetch('/api/admin/actividades')
+            .then(r => r.json())
+            .then(data => {
+                const tbody = document.getElementById('tabla-actividades');
+                tbody.innerHTML = "";
+
+                data.forEach(a => {
+                    tbody.innerHTML += `
+                    <tr onclick="seleccionarActividad(${a.id_actividad})">
+                        <td>
+                        ${a.img_actividad 
+                            ? `<img src="/static/${a.img_actividad}" class="img-tabla">`
+                            : ""}
+                        </td>
+                        <td>${a.nombre_actividad}</td>
+                        <td>${a.tipo_actividad}</td>
+                        <td>${a.fecha_actividad}</td>
+                        <td>${a.hora_actividad}</td>
+                        <td>${a.lugar_actividad}</td>
+                        <td>${a.maximo_mascotas}</td>
+                    </tr>`;
+                });
+            });
+
+
+
+            /* ================= VETERINARIOS ================= */
+
+            function abrirAgregarVeterinario() {
+                document.getElementById("modal-veterinario-overlay")
+                    .classList.remove("oculto");
+            }
+
+            function cerrarVeterinario() {
+                const modal = document.getElementById("modal-veterinario-overlay");
+                modal.classList.add("oculto");
+                delete modal.dataset.editando;
+            }
+
+
+            function seleccionarVeterinario(id) {
+                    veterinarioSeleccionado = id;
+                    document.querySelectorAll("#tabla-veterinarios tr")
+                        .forEach(tr => tr.classList.remove("seleccionado"));
+                    event.currentTarget.classList.add("seleccionado");
+            }
+        
+
+
+
+            function editarVeterinario() {
+                if (!veterinarioSeleccionado) {
+                    alert("Selecciona un veterinario primero");
+                    return;
+                }
+
+                fetch(`/api/admin/veterinarios/${veterinarioSeleccionado}`)
+                    .then(r => r.json())
+                    .then(v => {
+                        document.getElementById("v-nombre").value = v.nombre_veterinario;
+                        document.getElementById("v-especialidad").value = v.especialidad;
+                        document.getElementById("v-horarios").value = v.horarios_disponible.join(", ");
+
+                        document.getElementById("modal-veterinario-overlay")
+                            .classList.remove("oculto");
+
+                        document.getElementById("modal-veterinario-overlay")
+                            .dataset.editando = veterinarioSeleccionado;
+                    });
+            }
+
+            function eliminarVeterinario() {
+                if (!veterinarioSeleccionado) {
+                    alert("Selecciona un veterinario primero");
+                    return;
+                }
+
+                if (!confirm("¿Eliminar este veterinario?")) return;
+
+                fetch(`/api/admin/veterinarios/eliminar/${veterinarioSeleccionado}`, {
+                    method: "POST"
+                }).then(() => location.reload());
+            }
+
+            function guardarVeterinario() {
+                const modal = document.getElementById("modal-veterinario-overlay");
+                const editando = modal.dataset.editando;
+
+                const horarios = document.getElementById("v-horarios").value
+                    .split(",")
+                    .map(h => h.trim());
+
+                const url = editando
+                    ? `/api/admin/veterinarios/editar/${editando}`
+                    : "/api/admin/veterinarios";
+
+                fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        nombre: document.getElementById("v-nombre").value,
+                        especialidad: document.getElementById("v-especialidad").value,
+                        horarios: horarios
+                    })
+                }).then(() => location.reload());
+            }
+
+
+            fetch('/api/veterinarios')
+            .then(r => r.json())
+            .then(data => {
+                const tbody = document.getElementById('tabla-veterinarios');
+                tbody.innerHTML = "";
+
+                data.forEach(v => {
+                    tbody.innerHTML += `
+                    <tr onclick="seleccionarVeterinario(${v.id_veterinario})">
+                        <td>${v.nombre_veterinario}</td>
+                        <td>${v.especialidad}</td>
+                        <td>${v.horarios_disponible.join(', ')}</td>
+                    </tr>`;
+                });
+            });
+
+        </script>
+
+</html>

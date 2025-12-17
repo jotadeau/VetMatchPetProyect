@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet - Shop</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+</head>
+<body>
+
+      <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <a href="{{ url_for('match') }}">Match</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('veterinaria') }}">Veterinaria</a>
+            <a href="{{ url_for('actividades') }}">Actividades</a>
+           <a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a>
+        </nav>
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <div class="user-profile">
+             <span class="user-name-login"></span>
+            <span class="user-name">{{ nombre }}</span>
+
+            <!-- MENÚ DE CUENTA -->
+            <div class="profile-menu">
+                <a href="{{ url_for('perfil') }}">Mi Perfil</a>
+                <a href="{{ url_for('veterinaria') }}">Mis citas Medicas</a>
+                <a href="{{ url_for('actividades') }}">Mis actividades</a>
+                <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="shop-container">
+        <section class="shop-header">
+            <h1>Tienda VetMatchPet</h1>
+            <p>Productos de calidad para tus mascotas</p>
+        </section>
+
+        <!-- CATEGORÍA PERROS -->
+        <section class="category">
+            <div class="category-header">
+                <i class='bx bxs-dog'></i>
+                <h2>Para Perros</h2>
+            </div>
+
+            <div class="products-grid">
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/Agility-gold-pequenos-adultos.webp') }}" alt="Comida Perro">
+                    </div>
+                    <h3>Comida Pequeños Adultos</h3>
+                    <p class="product-type">Comida Perro</p>
+                    <p class="price">$40.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/Agility-golg-grandes-adultos.webp') }}" alt="Comida Perro">
+                    </div>
+                    <h3>Comida Grandes Adultos</h3>
+                    <p class="product-type">Comida Perro</p>
+                    <p class="price">$42.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/Agility-gold-adultos-grandes.webp') }}" alt="Comida Perro">
+                    </div>
+                    <h3>Comida Perro Adulto Razas Grandes</h3>
+                    <p class="product-type">Comida Perro</p>
+                    <p class="price">$50.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/CuerdaMorderPerro.jpg') }}" alt="Accesorio Perro">
+                    </div>
+                    <h3>Cuerda para Morder</h3>
+                    <p class="product-type">Juguete resistente</p>
+                    <p class="price">$12.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/SnackPerro.jpg') }}" alt="Comida Perro">
+                    </div>
+                    <h3>Snacks Pequeño</h3>
+                    <p class="product-type">Premios deliciosos</p>
+                    <p class="price">$8.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/HuesoMasticablePerro.webp') }}" alt="Accesorio Perro">
+                    </div>
+                    <h3>Hueso Masticable Perro</h3>
+                    <p class="product-type">Juguete de masticación</p>
+                    <p class="price">$10.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA GATOS -->
+        <section class="category">
+            <div class="category-header">
+                <i class='bx bxs-cat'></i>
+                <h2>Para Gatos</h2>
+            </div>
+
+            <div class="products-grid">
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/comidagatopequeño.jpg') }}" alt="Comida Gato">
+                    </div>
+                    <h3>Comida Gato Pequeño</h3>
+                    <p class="product-type">Comida Gato</p>
+                    <p class="price">$32.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/comidagatogrande.png') }}" alt="Comida Gato">
+                    </div>
+                    <h3>Comida Gato Grande</h3>
+                    <p class="product-type">Comida Gato</p>
+                    <p class="price">$38.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/cascabelgato.jpg') }}" alt="Accesorio Gato">
+                    </div>
+                    <h3>Juguete Bola Cascabel</h3>
+                    <p class="product-type">Accesorio Gato</p>
+                    <p class="price">$8.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/rascadorgato.jpg') }}" alt="Accesorio Gato">
+                    </div>
+                    <h3>Rascador Corrugado Gato</h3>
+                    <p class="product-type">Accesorio Gato</p>
+                    <p class="price">$20.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORÍA OTROS ANIMALES -->
+        <section class="category">
+            <div class="category-header">
+                <i class='bx bxs-rabbit'></i>
+                <h2>Para Otros Animales</h2>
+            </div>
+
+            <div class="products-grid">
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/comidaconejo.jpg') }}"alt="Comida Conejos">
+                    </div>
+                    <h3>Comida Conejos</h3>
+                    <p class="product-type">Comida Conejos</p>
+                    <p class="price">$36.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/comidahamster.jpg') }}" alt="Comida Hamsters">
+                    </div>
+                    <h3>Comida Hamsters</h3>
+                    <p class="product-type">Comida Hamsters</p>
+                    <p class="price">$22.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/casahamster.jpg') }}" alt="Accesorio Hamsters">
+                    </div>
+                    <h3>Casa para Hamsters</h3>
+                    <p class="product-type">Accesorio Hamsters</p>
+                    <p class="price">$120.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ url_for('static', filename='img/corredorhamster.jpg') }}" alt="Accesorio Hamsters">
+                    </div>
+                    <h3>Corredor Para Hamsters</h3>
+                    <p class="product-type">Accesorio Hamsters</p>
+                    <p class="price">$36.000</p>
+                    <button class="btn-add">Añadir al carrito</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+
+
+        <!-- CARRITO FLOTANTE -->
+    <div class="cart-floating" id="cartFloating">
+    <i class="bx bx-cart-alt"></i>
+    <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+
+        <!-- PANTALLA / PANEL DEL CARRITO -->
+    <div class="cart-panel-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-label="Carrito de Compras">
+        <header class="cart-panel-header">
+        <div class="cart-title">
+            <div>
+            <h2>Mi Carrito de Compras</h2>
+            <p id="cartItemsCountText">0 artículos</p>
+            </div>
+        </div>
+        <button class="close-cart" id="closeCartBtn"><i class='bx bx-x'></i></button>
+        </header>
+
+        <div class="cart-panel-body" id="cartItemsContainer">
+        <!-- items se inyectan aquí -->
+        </div>
+
+        <footer class="cart-panel-footer">
+        <div class="cart-summary">
+            <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+            <div class="summary-row"><span>Costo de Envío</span><span id="cartShipping">$0</span></div>
+            <div class="summary-row total"><strong>Total</strong><strong id="cartTotal">$0</strong></div>
+        </div>
+
+        <div class="cart-actions">
+            <button id="buyBtn" class="btn-buy">Comprar</button>
+            <button id="clearCartBtn" class="btn-clear">Cancelar Compra</button>
+            <button id="continueBtn" class="btn-continue">Seguir Comprando</button>
+        </div>
+        </footer>
+    </aside>
+    </div>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +57 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+</body>
+</html>

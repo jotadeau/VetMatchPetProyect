@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - VetMatchPet</title>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login-register.css') }}">
+</head>
+<body>
+
+<div class="container-Register">
+
+    <h2 class="logo"><i class='bx bxs-dog'></i> VetMatchPet</h2>
+
+    <div class="card">
+
+        <h2 class="title">Crea tu Cuenta</h2>
+        <p class="subtitle">Únete a la comunidad de VetMatchPet.</p>
+
+        <form method="POST">
+
+            <label>Nombre Completo</label>
+            <div class="input-box">
+                <input type="text" name="nombre_completo" placeholder="Ingresa tu nombre completo" required>
+            </div>
+
+            <label>Correo Electrónico</label>
+            <div class="input-box">
+                <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+
+            <label>Dirección </label>
+            <div class="input-box">
+                <input type="text" name="direccion" placeholder="calle 12 #75-10" required>
+            </div>
+
+            <label>Contraseña</label>
+            <div class="input-box ">
+                <input type="password" id="password" name="password" placeholder="Crea una contraseña segura" required>
+                <i class='bx bx-show toggle-password' onclick="togglePassword(this)"></i>
+            </div>
+
+            <button type="submit" class="btn">Crear Cuenta</button>
+
+            <p class="login-text">¿Ya tienes una cuenta? <a href="/login">Inicia Sesión</a></p>
+
+        </form>
+
+    </div>
+
+    <footer>
+        <a href="#">Términos de Servicio</a> • 
+        <a href="#">Política de Privacidad</a>
+    </footer>
+
+    <script>
+    function togglePassword(icon) {
+        const input = document.getElementById("password");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bx-show");
+            icon.classList.add("bx-hide");
+        } else {
+            input.type = "password";
+            icon.classList.remove("bx-hide");
+            icon.classList.add("bx-show");
+        }
+    }
+    </script>
+
+
+</div>
+
+</body>
+</html>

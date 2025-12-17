@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="#home">Inicio</a>
+            <a href="#match-section">Match</a>
+            <a href="#servicios-vet">Veterinaria</a>
+            <a href="#shop.html">Shop</a>
+            <a href="#actividades">Actividades</a>
+            <a href="#sobre-nosotros">Sobre Nosotros</a>
+
+        </nav>
+
+        <a href="{{ url_for('auth.login') }}" class="btn-login">Iniciar Sesión</a>
+    </header>
+
+    <!-- SECCIÓN HOME -->
+    <section class="home" id="home">
+        <div class="home-text">
+            <h1>Encuentra la pareja<br>perfecta para tu perro y<br>mucho más</h1>
+
+            <p>
+                VetMatchPet es tu comunidad todo en uno. Conecta a tu perro para  
+                reproducción de forma segura con nuestro sistema de ‘Match’ tipo  
+                Tinder. Además, encuentra los mejores servicios veterinarios,  
+                productos exclusivos y actividades divertidas para tu mascota.
+            </p>
+
+            <div class="home-buttons">
+                <a href="#match-section" class="btn-primary">Buscar un Match</a>
+                <a href="#servicios-vet" class="btn-secondary">Explorar Servicios</a>
+            </div>
+        </div>
+
+        <div class="home-img">
+            <img src="{{ url_for('static', filename='img/perritohome.png') }}" alt="Perro feliz">
+        </div>
+    </section>
+
+    <!-- SECCIÓN MATCH -->
+    <section class="match-section" id="match-section">
+        <h2>Descubre tu Match Perruno</h2>
+        <p>Desliza, conecta y encuentra la pareja ideal para tu compañero canino.</p>
+
+        <div class="match-container">
+
+            <!-- CARD 1 -->
+            <div class="match-card active">
+                <img src="{{ url_for('static', filename='img/perritomatch1.jpg') }}" alt="Perro">
+                <div class="info">
+                    <h3>Rocky <span>, 2 meses</span></h3>
+                    <p>Cavapoo </p>
+                </div>
+                <div class="actions">
+                    <button class="btn-dislike"><i class='bx bx-x'></i></button>
+                    <button class="btn-like"><i class='bx bx-heart'></i></button>
+                    <button class="btn-star"><i class='bx bx-star'></i></button>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="match-card">
+                <img src="{{ url_for('static', filename='img/perritomatch2.jpg') }}" alt="Perro">
+                <div class="info">
+                    <h3>Luna <span>, 4 meses</span></h3>
+                    <p>Boyero de Berna </p>
+                </div>
+                <div class="actions">
+                    <button class="btn-dislike"><i class='bx bx-x'></i></button>
+                    <button class="btn-like"><i class='bx bx-heart'></i></button>
+                    <button class="btn-star"><i class='bx bx-star'></i></button>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="match-card">
+                <img src="{{ url_for('static', filename='img/perritomatch3.jpg') }}" alt="Perro">
+                <div class="info">
+                    <h3>Max <span>, 2 años</span></h3>
+                    <p>Bulldog Inglés </p>
+                </div>
+                <div class="actions">
+                    <button class="btn-dislike"><i class='bx bx-x'></i></button>
+                    <button class="btn-like"><i class='bx bx-heart'></i></button>
+                    <button class="btn-star"><i class='bx bx-star'></i></button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!---VETERINARIA-->
+    <section class="servicios-vet" id="servicios-vet">
+        <h2 class="titulo-servicios">Servicios Veterinarios para tu Mascota</h2>
+        <p class="subtitulo-servicios">Atención integral con tecnología moderna y especialistas certificados.</p>
+
+        <div class="servicios-vet-container">
+
+            <div class="servicios-vet-card">
+                <div class="icono-premium">
+                    <i class='bx bx-heart'></i>
+                </div>
+                <h3>Urgencias 24/7</h3>
+                <p>Atención veterinaria inmediata en cualquier momento del día.</p>
+            </div>
+
+            <div class="servicios-vet-card">
+                <div class="icono-premium">
+                    <i class='bx bx-vial'></i>
+                </div>
+                <h3>Laboratorio Clínico</h3>
+                <p>Exámenes precisos y resultados rápidos para un diagnóstico efectivo.</p>
+            </div>
+
+            <div class="servicios-vet-card">
+                <div class="icono-premium">
+                    <i class='bx bx-bath'></i>
+                </div>
+                <h3>Spa & Grooming</h3>
+                <p>Baño, corte y limpieza profesional para consentir a tu mascota.</p>
+            </div>
+
+            <div class="servicios-vet-card">
+                <div class="icono-premium">
+                    <i class='bx bx-donate-heart'></i>
+                </div>
+                <h3>Planes de Salud</h3>
+                <p>Suscripciones mensuales para garantizar el bienestar de tu mascota.</p>
+            </div>
+
+        </div>
+    </section>
+    <!---SHOP-->
+    <section class="productos-mascotas" id="productos-mascotas">
+        <h2 class="titulo-seccion">Productos Esenciales para tu Mascota</h2>
+
+        <div class="contenedor-cards">
+
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/comidaperropremium.png') }}" class="card-img" alt="">
+                <h3 class="card-title">Comida Premium para Perros</h3>
+                <p class="card-desc">Nutrición balanceada</p>
+
+                <div class="card-footer">
+                    <span class="precio">$45.99</span>
+                    <button class="btn-carrito"><i class='bx bx-cart'></i></button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/jugueteinteractivoperro.jpg') }}" class="card-img" alt="">
+                <h3 class="card-title">Juguete Interactivo para Perros</h3>
+                <p class="card-desc">Horas de diversión</p>
+
+                <div class="card-footer">
+                    <span class="precio">$19.50</span>
+                    <button class="btn-carrito"><i class='bx bx-cart'></i></button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/camasueave.jpg') }}" class="card-img" alt="">
+                <h3 class="card-title">Cama Suave para Mascotas</h3>
+                <p class="card-desc">Descanso perfecto</p>
+
+                <div class="card-footer">
+                    <span class="precio">$35.00</span>
+                    <button class="btn-carrito"><i class='bx bx-cart'></i></button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="{{ url_for('static', filename='img/correayarnesperro.jpg') }}" class="card-img" alt="">
+                <h3 class="card-title">Correa y Arnés Resistente</h3>
+                <p class="card-desc">Paseos seguros</p>
+
+                <div class="card-footer">
+                    <span class="precio">$25.99</span>
+                    <button class="btn-carrito"><i class='bx bx-cart'></i></button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!--ACTIVIDADES-->
+    <section class="actividades" id="actividades">
+        <h2 class="titulo-actividades">Próximas Actividades</h2>
+        <p class="subtitulo-actividades">
+            Únete a nuestra comunidad en eventos diseñados para ti y tu mascota.
+        </p>
+
+        <div class="contenedor-actividades">
+
+            <!-- Actividad 1 -->
+            <div class="actividad-card">
+                <div class="icono">
+                    <i class='bx bx-walk'></i>
+                </div>
+                <h3 class="actividad-titulo">Caminatas Grupales</h3>
+                <p class="actividad-desc">Explora nuevas rutas y socializa.</p>
+                <p class="actividad-fecha">Sábados, 9:00 AM - Parque Central</p>
+            </div>
+
+            <!-- Actividad 2 -->
+            <div class="actividad-card">
+                <div class="icono">
+                    <i class='bx  bx-bookmark-heart'></i> 
+                </div>
+                <h3 class="actividad-titulo">Talleres de Adiestramiento</h3>
+                <p class="actividad-desc">Aprende trucos y obediencia básica.</p>
+                <p class="actividad-fecha">15 de Junio - Centro Comunitario</p>
+            </div>
+
+            <!-- Actividad 3 -->
+            <div class="actividad-card">
+                <div class="icono">
+                    <i class='bx bx-heart'></i>
+                </div>
+                <h3 class="actividad-titulo">Jornadas de Adopción</h3>
+                <p class="actividad-desc">Encuentra un nuevo amigo peludo.</p>
+                <p class="actividad-fecha">22 de Junio - Plaza Mayor</p>
+            </div>
+
+            <!-- Actividad 4 -->
+            <div class="actividad-card">
+                <div class="icono">
+                    <i class='bx bx-store'></i>
+                </div>
+                <h3 class="actividad-titulo">Ferias de Mascotas</h3>
+                <p class="actividad-desc">Productos, servicios y diversión.</p>
+                <p class="actividad-fecha">30 de Junio - Recinto Ferial</p>
+            </div>
+
+        </div>
+    </section>
+
+     <!--SOBRE NOSOTROS-->
+
+    <section id="sobre-nosotros" class="sobre-nosotros">
+        <div class="sn-container">
+            <div class="sn-text">
+                <p class="sn-subtitle">SOBRE NOSOTROS</p>
+                <h2>Conectando Corazones,<br>Cuidando Vidas</h2>
+
+                <p class="sn-parrafos"><strong>Nuestra Misión:</strong> Facilitar el match reproductivo responsable y ofrecer servicios veterinarios de excelencia, todo en una plataforma segura y confiable.</p>
+
+                <p class="sn-parrafos"><strong>Nuestra Historia:</strong> Nacimos de una idea simple: usar la tecnología para mejorar la vida de las mascotas. VetMatchPet es la unión de pasión por los animales y experiencia veterinaria para crear una comunidad comprometida con el bienestar animal.</p>
+
+                <p class="sn-parrafos"><strong>Nuestro Compromiso:</strong> La salud y felicidad de tu mascota son nuestra prioridad. Garantizamos perfiles verificados, asesoramiento profesional y total transparencia.</p>
+            </div>
+
+            <div class="sn-cards">
+                <div class="sn-card">
+                    <i class='bx bxs-heart'></i>
+                    <h3>Match Responsable</h3>
+                    <p>Conexiones seguras y éticas.</p>
+                </div>
+
+                <div class="sn-card">
+                    <i class='bx bxs-shield-plus'></i>
+                    <h3>Cuidado Experto</h3>
+                    <p>Veterinarios certificados a tu alcance.</p>
+                </div>
+
+                <div class="sn-card large">
+                    <i class='bx bxs-shield-alt-2'></i>
+                    <h3>Confianza y Seguridad</h3>
+                    <p>Plataforma verificada para tu tranquilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipo" class="equipo">
+        <h2>Conoce a Nuestro Equipo</h2>
+        <p class="equipo-desc">Apasionados por los animales y dedicados a tu tranquilidad.</p>
+
+        <div class="equipo-grid">
+
+                        <div class="miembro">
+                <img src="{{ url_for('static', filename='img/mujer1.jpg') }}" alt="">
+                <h4>Maria Giraldo</h4>
+                <p>CEO y Fundadora</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/mujer2.jpg') }}" alt="">
+                <h4>Adriana Lucia</h4>
+                <p>Directora Veterinaria</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre1.jpg') }}"alt="">
+                <h4>Jorge Orozco</h4>
+                <p>Jefe de Producto</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre2.jpg') }}" alt="">
+                <h4>Luis Carlos Jorge</h4>
+                <p>Líder de Tecnología</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre3.jpg') }}" alt="">
+                <h4>Andres Giraldo</h4>
+                <p>Esp. en Comportamiento</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre4.jpg') }}" alt="">
+                <h4>David Gaviria</h4>
+                <p>Marketing Digital</p>
+            </div>
+
+            <div class="miembro">
+                <img src="{{ url_for('static', filename='img/hombre5.jpg') }}" alt="">
+                <h4>Juan Coronado</h4>
+                <p>Atención al Cliente</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +54 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

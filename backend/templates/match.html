@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Boton hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <a href="{{ url_for('match') }}">Match</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('veterinaria') }}">Veterinaria</a>
+            <a href="{{ url_for('actividades') }}">Actividades</a>
+           <a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a>
+        </nav>
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <div class="user-profile">
+             <span class="user-name-login"></span>
+            <span class="user-name">{{ nombre }}</span>
+
+            <!-- MENÚ DE CUENTA -->
+            <div class="profile-menu">
+                <a href="{{ url_for('perfil') }}">Mi Perfil</a>
+                <a href="{{ url_for('veterinaria') }}">Mis citas Medicas</a>
+                <a href="{{ url_for('actividades') }}">Mis actividades</a>
+                <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+    <!-- HOME -->
+    <section id="home-match" class="home-match">
+        <h1>Bienvenido a VetMatchPet</h1>
+        <p>Encuentra la mejor compañía para tu mascota</p>
+    </section>
+
+    <select id="mascotaMatch">
+        <option value="">Escoge tu mascota para el match</option>
+    </select>
+
+
+ 
+    <!-- APP MATCH -->
+    <div class="app-match">
+        <header class="topbar">
+            <div class="top-left">
+                <span class="logo-dot"></span>
+                <span class="logo-text">matchly</span>
+            </div>
+
+            <div class="top-right">
+                <div class="top-icon"></div>
+                <div class="top-icon"></div>
+                <div class="top-icon icon-flash"></div>
+            </div>
+        </header>
+
+        <main class="card-area">
+            <div class="profile-card" id="card">
+                <div class="tag tag-like">LIKE</div>
+                <div class="tag tag-nope">NOPE</div>
+                <div class="profile-photo" id="photo"></div>
+
+                <div class="profile-info">
+                    <div class="profile-name-row">
+                        <span class="profile-name" id="name"></span>
+                        <span class="profile-age" id="age"></span>
+                    </div>
+
+                    <div class="profile-extra-row">
+                        <span class="profile-raza" id="raza"></span>
+                        <span class="profile-sexo" id="sexo"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="no-more" id="no-more" style="display:none;">
+                🎉 No hay más perfiles por ahora.<br>
+                Refresca la página para empezar de nuevo.
+            </div>
+        </main>
+
+        <!-- BOTONES -->
+        <footer class="bottombar">
+            <div class="bottom-main-buttons">
+                <button class="circle-btn rewind" id="btn-rewind"><span>↺</span></button>
+                <button class="circle-btn dislike" id="btn-nope"><span>✕</span></button>
+                <button class="circle-btn like" id="btn-like"><span>♥</span></button>
+                
+            </div>
+
+            <div class="bottom-nav">
+                <span class="nav-icon"></span>
+                <span class="nav-icon"></span>
+                <span class="nav-icon notify"></span>
+                <span class="nav-icon"></span>
+                <span class="nav-icon"></span>
+            </div>
+        </footer>
+    </div>     
+
+        
+
+    <script >
+        let mascotaSeleccionada = null;
+        let mascotaActual = null;
+
+        /* ===============================
+        CARGAR MASCOTAS DEL USUARIO
+        ================================ */
+        function cargarMascotasUsuarioMatch() {
+            fetch("/api/mis-mascotas")
+                .then(r => r.json())
+                .then(data => {
+                    const select = document.getElementById("mascotaMatch");
+                    select.innerHTML = `<option value="">Escoge tu mascota para el match</option>`;
+
+                    data.forEach(m => {
+                        select.innerHTML += `
+                            <option value="${m.id_mascota}">
+                                ${m.nombre_mascota}
+                            </option>
+                        `;
+                    });
+                });
+        }
+
+        /* ===============================
+        CUANDO ELIGE MASCOTA
+        ================================ */
+        document.getElementById("mascotaMatch").addEventListener("change", e => {
+            mascotaSeleccionada = e.target.value;
+
+            if (!mascotaSeleccionada) return;
+
+            cargarMascotaMatch();
+        });
+
+        /* ===============================
+        CARGAR PERFIL MATCH
+        ================================ */
+        function cargarMascotaMatch() {
+            fetch(`/api/match/mascota/${mascotaSeleccionada}`)
+                .then(r => r.json())
+                .then(data => {
+
+                    if (!data) {
+                        document.getElementById("card").style.display = "none";
+                        document.getElementById("no-more").style.display = "block";
+                        return;
+                    }
+
+                    mascotaActual = data;
+
+                    document.getElementById("card").style.display = "block";
+                    document.getElementById("no-more").style.display = "none";
+
+                    document.getElementById("photo").style.backgroundImage =
+                        `url('/static/${data.imagen}')`;
+
+                    document.getElementById("name").innerText = data.nombre;
+                    document.getElementById("raza").innerText = data.raza;
+                    document.getElementById("age").innerText =
+                        `${data.edad} ${data.tipo_edad}`;
+                    document.getElementById("sexo").innerText = data.sexo
+                    ;
+
+                });
+        }
+
+        /* ===============================
+        LIKE ❤️
+        ================================ */
+        document.getElementById("btn-like").addEventListener("click", () => {
+            if (!mascotaActual || !mascotaSeleccionada) return;
+
+            fetch("/api/match/like", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    origen: mascotaSeleccionada,
+                    destino: mascotaActual.id
+                })
+            })
+            .then(() => {
+                cargarMascotaMatch();
+            });
+        });
+
+        /* ===============================
+        NOPE ❌
+        ================================ */
+        document.getElementById("btn-nope").addEventListener("click", () => {
+            if (!mascotaSeleccionada) return;
+            cargarMascotaMatch();
+        });
+
+        /* ===============================
+        REWIND 🔄
+        ================================ */
+        document.getElementById("btn-rewind").addEventListener("click", () => {
+            cargarMascotaMatch();
+        });
+
+        /* ===============================
+        INIT
+        ================================ */
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarMascotasUsuarioMatch();
+        });
+
+        document.getElementById("mascotaMatch").addEventListener("change", e => {
+        const disabled = e.target.value === "";
+        document.getElementById("btn-like").disabled = disabled;
+        document.getElementById("btn-nope").disabled = disabled;
+        });
+    </script>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +54 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>

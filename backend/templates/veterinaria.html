@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetMatchPet-Inicio</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+</head>
+<body>
+        <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class='bx bxs-dog'></i>
+            <span>VetMatchPet</span>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <input type="checkbox" id="toggle-menu">
+        <label for="toggle-menu" class="hamburger">
+            <i class='bx bx-menu'></i>
+        </label>
+
+        <nav class="menu">
+            <a href="{{ url_for('home') }}">Inicio</a>
+            <a href="{{ url_for('match') }}">Match</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('veterinaria') }}">Veterinaria</a>
+            <a href="{{ url_for('actividades') }}">Actividades</a>
+           <a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a>
+        </nav>
+        <!-- PERFIL DE USUARIO YA INICIADO -->
+        <div class="user-profile">
+             <span class="user-name-login"></span>
+            <span class="user-name">{{ nombre }}</span>
+
+            <!-- MENÚ DE CUENTA -->
+            <div class="profile-menu">
+                <a href="{{ url_for('perfil') }}">Mi Perfil</a>
+                <a href="{{ url_for('veterinaria') }}">Mis citas Medicas</a>
+                <a href="{{ url_for('actividades') }}">Mis actividades</a>
+                <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+
+    <section class="citas-container">
+
+        <h2>Reserva una Consulta Veterinaria</h2>
+
+        <div class="form-grid">
+            
+            <!-- Tipo de Consulta -->
+            <div class="input-box">
+                <label>Tipo de consulta</label>
+                <select id="tipoConsulta">
+                    <option value="Presencial">Presencial</option>
+                    <option value="Online">Consulta Online</option>
+                    <option value="Urgencia">Urgencia</option>
+                </select>
+            </div>
+
+            <!-- Veterinario -->
+            <div class="input-box">
+                <label>Selecciona un Veterinario</label>
+                <select id="veterinario"></select>
+            </div>
+
+            <!-- Fecha -->
+            <div class="input-box">
+                <label>Fecha</label>
+                <select id="fecha"></select>
+            </div>
+
+            <!-- Hora -->
+            <div class="input-box">
+                <label>Hora</label>
+
+                <select id="hora"></select>
+
+            </div>
+
+            <!-- Nombre Mascota -->
+            <div class="input-box">
+                <label>Nombre de la mascota</label>
+                <select id="mascota"></select>
+
+            </div>
+
+            <!-- Motivo -->
+            <div class="input-box">
+                <label>Motivo de la consulta</label>
+                <input type="text" id="motivo" placeholder="Describe el motivo...">
+            </div>
+
+           <button class="boton-cita" onclick="reservarCita()">Reservar Cita</button>
+
+        </div>
+
+        <!-- Lista de citas -->
+        <div class="lista-citas">
+            <h3>Citas Agendadas</h3>
+            <ul id="citasAgendadas"></ul>
+        </div>
+
+    </section>
+
+
+
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- LOGO + INFO -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class='bx bxs-dog'></i>
+                    <span>VetMatchPet</span>
+                </div>
+                <p>Conectando mascotas con el cuidado que merecen.</p>
+
+                <p class="footer-contact">
+                    <i class='bx bx-envelope'></i> vetmatchpet02@gmail.com
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-phone'></i> +54 (301) 516-6927
+                </p>
+                <p class="footer-contact">
+                    <i class='bx bx-message-detail'><a href="{{ url_for('contactanos') }}">Escribenos</a></i> 
+                    
+                </p>
+            </div>
+
+            <!-- Navegación -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Inicio</a></li>
+                    <li><a href="{{ url_for('match') }}">Match</a></li>
+                    <li><a href="{{ url_for('shop') }}">Shop</a></li>
+                    <li><a href="{{ url_for('veterinaria') }}">Veterinaria</a></li>
+                    <li><a href="{{ url_for('actividades') }}">Actividades</a></li>
+                    <li><a href="{{ url_for('sobreNosotros') }}">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Empresa -->
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Síguenos -->
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <i class='bx bxl-facebook'></i>
+                    <i class='bx bxl-instagram'></i>
+                    <i class='bx bxl-twitter'></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 VetMatchPet. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        let disponibilidadGlobal = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarMascotas();
+            cargarVeterinarios();
+            cargarCitas();
+        });
+
+        /* =======================
+        MASCOTAS
+        ======================= */
+        function cargarMascotas() {
+            fetch("/api/mis-mascotas")
+            .then(r => r.json())
+            .then(data => {
+                const select = document.getElementById("mascota");
+                select.innerHTML = `<option value="" selected disabled> Seleccione mascota</option>`;
+                data.forEach(m => {
+                    select.innerHTML += `<option value="${m.id_mascota}">${m.nombre_mascota}</option>`;
+                });
+            });
+        }
+
+        /* =======================
+        VETERINARIOS
+        ======================= */
+        function cargarVeterinarios() {
+            fetch("/api/veterinarios")
+                .then(res => res.json())
+                .then(veterinarios => {
+                    const select = document.getElementById("veterinario");
+                    select.innerHTML = `<option value="">Seleccione veterinario</option>`;
+
+                    veterinarios.forEach(vet => {
+                        select.innerHTML += `
+                            <option value="${vet.id_veterinario}">
+                                ${vet.nombre_veterinario}
+                            </option>
+                        `;
+                    });
+                });
+        }
+
+
+        /* =======================
+        DISPONIBILIDAD
+        ======================= */
+        document.getElementById("veterinario").addEventListener("change", function () {
+            const idVet = this.value;
+            if (!idVet) return;
+
+            fetch(`/api/veterinarios/${idVet}/disponibilidad`)
+            .then(r => r.json())
+            .then(data => {
+                disponibilidadGlobal = data;
+
+                const fechaSelect = document.getElementById("fecha");
+                fechaSelect.innerHTML = `<option value="">Seleccione fecha</option>`;
+
+                data.forEach(d => {
+                    fechaSelect.innerHTML += `<option value="${d.fecha}">${d.fecha}</option>`;
+                });
+
+                document.getElementById("hora").innerHTML = "";
+            });
+        });
+
+        document.getElementById("fecha").addEventListener("change", function () {
+            const fecha = this.value;
+            const horaSelect = document.getElementById("hora");
+            horaSelect.innerHTML = "";
+
+            const dia = disponibilidadGlobal.find(d => d.fecha === fecha);
+            if (!dia) return;
+
+            dia.horas.forEach(h => {
+                horaSelect.innerHTML += `<option value="${h}">${h}</option>`;
+            });
+        });
+
+        /* =======================
+        RESERVAR CITA
+        ======================= */
+        function reservarCita() {
+            fetch("/api/crear-cita", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    tipo: document.getElementById("tipoConsulta").value,
+                    veterinario: document.getElementById("veterinario").value,
+                    fecha: document.getElementById("fecha").value,
+                    hora: document.getElementById("hora").value,
+                    mascota: document.getElementById("mascota").value,
+                    motivo: document.getElementById("motivo").value
+                })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Error al guardar la cita");
+                return res.json();
+            })
+            .then(() => {
+                alert("✅ Cita registrada correctamente");
+
+                limpiarFormulario();     // 👈 LIMPIA CAMPOS
+                cargarCitas();           // 👈 recarga citas
+            })
+            .catch(() => {
+                alert("❌ No se pudo registrar la cita");
+            });
+        }
+
+        /* =======================
+        CITAS
+        ======================= */
+        function cargarCitas() {
+            fetch("/api/mis-citas")
+            .then(r => r.json())
+            .then(data => {
+                const ul = document.getElementById("citasAgendadas");
+                ul.innerHTML = "";
+                data.forEach(c => {
+                    ul.innerHTML += `
+                        <li class="cita-item">
+                            <span>
+                                ${c.fecha} ${c.hora} - ${c.mascota} (${c.veterinario})
+                            </span>
+                            <button class="btn-cancelar" onclick="cancelarCita(${c.id_cita})">
+                                Cancelar
+                            </button>
+                        </li>
+                    `;
+
+                });
+            });
+        }
+
+        function cancelarCita(idCita) {
+            if (!confirm("¿Seguro que deseas cancelar esta cita?")) return;
+
+            fetch(`/api/cancelar-cita/${idCita}`, {
+                method: "POST"
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                return res.json();
+            })
+            .then(() => {
+                alert("❌ Cita cancelada");
+                cargarCitas(); // recarga lista
+            })
+            .catch(() => {
+                alert("Error al cancelar la cita");
+            });
+        }
+
+
+        function limpiarFormulario() {
+            document.getElementById("tipoConsulta").selectedIndex = 0;
+            document.getElementById("veterinario").innerHTML = `<option value="">Seleccione veterinario</option>`;
+            document.getElementById("fecha").value = "";
+            document.getElementById("hora").innerHTML = "";
+            document.getElementById("mascota").selectedIndex = 0;
+            document.getElementById("motivo").value = "";
+        }
+
+    </script>
+
+
+    
+
+</body>
+</html>
